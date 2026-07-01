@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLAMPUS | Ultimate Fitness Challenge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Syne:wght@700;800&display=swap');
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #0a0a0c;
+        }
+        .heading-font {
+            font-family: 'Syne', sans-serif;
+        }
+        .neo-card {
+            background: #13131a;
+            border: 2px solid #222227;
+            transition: all 0.3s ease;
+        }
+        .neo-card:hover {
+            border-color: #ccff00;
+            box-shadow: 0px 0px 20px rgba(204, 255, 0, 0.2);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen flex flex-col justify-between">
+
+    <header class="border-b border-[#222227] px-6 py-4 flex justify-between items-center bg-[#0a0a0c]/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="heading-font text-3xl font-extrabold tracking-tighter text-[#ccff00]">SLAMPUS.</div>
+        <nav class="hidden md:flex space-x-8 font-medium">
+            <a href="#about" class="hover:text-[#ccff00] transition">The Concept</a>
+            <a href="#scoring" class="hover:text-[#ccff00] transition">Scoring Matrix</a>
+            <a href="#leaderboard" class="hover:text-[#ccff00] transition">Leaderboard</a>
+        </nav>
+        <button class="bg-[#ccff00] text-black font-bold px-4 py-2 uppercase tracking-wider text-sm hover:bg-white transition heading-font">
+            Join Challenge
+        </button>
+    </header>
+
+    <section class="px-6 py-20 text-center max-w-4xl mx-auto">
+        <span class="text-xs uppercase tracking-widest bg-[#222227] px-3 py-1.5 rounded-full text-gray-400 font-bold">Bi-Weekly Motivation Engine</span>
+        <h1 class="heading-font text-5xl md:text-8xl font-black uppercase tracking-tight mt-6 mb-6 leading-none text-white">
+            CRUSH LIMITS.<br><span class="text-[#ccff00]">BUILD CONSISTENCY.</span>
+        </h1>
+        <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto font-light">
+            7 Exercises. Alternate Weeks. One Leaderboard. Slampus is a ruthless collective drive to keep each other moving, improving, and showing up.
+        </p>
+    </section>
+
+    <section id="scoring" class="px-6 py-16 bg-[#111115] border-y border-[#222227]">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="heading-font text-3xl font-extrabold uppercase mb-12 text-center">The 33% Scoring Engine</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 border-t-4 border-[#ccff00] bg-[#0a0a0c]">
+                    <div class="text-4xl font-black text-[#ccff00] mb-4">33%</div>
+                    <h3 class="text-xl font-bold mb-2 uppercase">Absolute Score</h3>
+                    <p class="text-gray-400 text-sm">Your raw performance. Push hard, stack the reps, and claim your place based on pure physical output.</p>
+                </div>
+                <div class="p-8 border-t-4 border-cyan-400 bg-[#0a0a0c]">
+                    <div class="text-4xl font-black text-cyan-400 mb-4">33%</div>
+                    <h3 class="text-xl font-bold mb-2 uppercase">Improvement Score</h3>
+                    <p class="text-gray-400 text-sm">Competing against yourself. Your growth from the previous cycle matters just as much as your total output.</p>
+                </div>
+                <div class="p-8 border-t-4 border-fuchsia-500 bg-[#0a0a0c]">
+                    <div class="text-4xl font-black text-fuchsia-500 mb-4">33%</div>
+                    <h3 class="text-xl font-bold mb-2 uppercase">Consistency Score</h3>
+                    <p class="text-gray-400 text-sm">Showing up is non-negotiable. Points lock in purely by logging your exercises week after week without fail.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="leaderboard" class="px-6 py-20 max-w-5xl mx-auto w-full">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+            <div>
+                <h2 class="heading-font text-4xl font-extrabold uppercase">The Standings</h2>
+                <p class="text-gray-400 text-sm mt-1">Updated every alternate week following the 7-exercise gauntlet.</p>
+            </div>
+            <div class="flex gap-2">
+                <span class="text-xs bg-[#222227] text-gray-300 px-3 py-1 font-bold uppercase">Cycle 03 Active</span>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto neo-card rounded-lg p-4">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-[#222227] text-gray-400 text-xs uppercase tracking-wider">
+                        <th class="py-4 px-4">Rank</th>
+                        <th class="py-4 px-4">Athlete</th>
+                        <th class="py-4 px-4 text-center">Absolute (33%)</th>
+                        <th class="py-4 px-4 text-center">Improvement (33%)</th>
+                        <th class="py-4 px-4 text-center">Consistency (33%)</th>
+                        <th class="py-4 px-4 text-right text-[#ccff00]">Total Score</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-data" class="divide-y divide-[#222227]/50 font-medium">
+                    </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="border-t border-[#222227] p-6 text-center text-gray-500 text-xs uppercase tracking-widest bg-[#0a0a0c]">
+        © 2026 Slampus. Built for progress.
+    </footer>
+
+    <script>
+        // Sample baseline data for the scoreboard
+        const athletes = [
+            { name: "Alex Mercer", absolute: 92, improvement: 88, consistency: 100 },
+            { name: "Sarah Connor", absolute: 95, improvement: 74, consistency: 100 },
+            { name: "Marcus Wright", absolute: 78, improvement: 94, consistency: 85 },
+            { name: "Elena Rostova", absolute: 84, improvement: 80, consistency: 100 }
+        ];
+
+        function calculateTotal(athlete) {
+            // Apply equal weight framework (33.33% each)
+            const score = (athlete.absolute * 0.3333) + (athlete.improvement * 0.3333) + (athlete.consistency * 0.3333);
+            return score.toFixed(1);
+        }
+
+        function renderLeaderboard() {
+            const tableBody = document.getElementById('leaderboard-data');
+            
+            // Sort athletes by calculated weighted total score
+            const sorted = [...athletes].sort((a, b) => calculateTotal(b) - calculateTotal(a));
+
+            tableBody.innerHTML = sorted.map((athlete, index) => `
+                <tr class="hover:bg-[#13131a] transition-colors group">
+                    <td class="py-4 px-4 font-bold text-lg ${index === 0 ? 'text-[#ccff00]' : 'text-gray-400'}">#0${index + 1}</td>
+                    <td class="py-4 px-4 font-bold text-white group-hover:text-[#ccff00] transition">${athlete.name}</td>
+                    <td class="py-4 px-4 text-center text-gray-300">${athlete.absolute}</td>
+                    <td class="py-4 px-4 text-center text-gray-300">${athlete.improvement}</td>
+                    <td class="py-4 px-4 text-center text-gray-300">${athlete.consistency}%</td>
+                    <td class="py-4 px-4 text-right font-black text-xl text-[#ccff00]">${calculateTotal(athlete)}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Initialize board
+        document.addEventListener('DOMContentLoaded', renderLeaderboard);
+    </script>
+</body>
+</html>
